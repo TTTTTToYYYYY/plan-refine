@@ -29,7 +29,7 @@ Full attack-angle checklists, blast-radius mapping method, external-grounding so
 Drop this repo's contents into a Claude Code skills directory:
 
 ```bash
-git clone https://github.com/<you>/plan-refine.git ~/.claude/skills/plan-refine
+git clone https://github.com/TTTTTToYYYYY/plan-refine.git ~/.claude/skills/plan-refine
 ```
 
 (or copy `SKILL.md` + `reference/` into `~/.claude/skills/plan-refine/`). Restart Claude Code. Then invoke with `/plan-refine`, or just say things like "iterate this plan and critique it for half an hour", "upgrade this feature — mind the ripple effects", "polish X until it's basically perfect".
