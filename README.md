@@ -24,6 +24,50 @@ Step 5  Wrap up       — append 1–2 lines to the learnings log; output the po
 
 Full attack-angle checklists, blast-radius mapping method, external-grounding sources, anti-degeneration tactics, prior art, and the learnings log are in [`reference/critique-playbook.md`](reference/critique-playbook.md).
 
+## What a run looks like
+
+`plan-refine` was used to refine *itself*. Abridged trace (the per-round `critique → change` summary it emits):
+
+```
+Round 1 (external ammo: Self-Refine / Reflexion / Anthropic skill best-practices)
+  critique: it's a self-critique loop with no degeneration-of-thought guard (Reflexion's
+            documented failure mode); critique items lack "where + how to fix"; the SKILL.md
+            mixes process + long checklists (violates the official "process only, context in
+            reference files" guidance); no learnings loop; stop condition is vague; "multi-task"
+            isn't really delivered.
+  → change: added the degeneration guard (new angle each round + ping-pong check); changed
+            the finding format to [where] + [what's wrong] + [why/evidence+source] + [fix];
+            split the long checklists into reference/critique-playbook.md; added a learnings
+            loop; sharpened the stop condition to 4 parallel tests; broadened Mode A from
+            "plans" to "any non-code artifact" + made mode-classification an explicit step.
+
+Round 2
+  critique: "swap to a fresh perspective every round" is too heavy; a no-findings first round
+            usually means lazy grounding, not a perfect artifact; two reference files is one
+            too many.
+  → change: made the fresh-perspective swap trigger-based (only when re-raising old points);
+            added the lazy-grounding warning; merged the learnings log into the playbook.
+
+Round 3
+  critique: self-consistency check — does the skill follow its own rules? (has a changelog ✓,
+            a minimal core ✓, mode classification ✓, length ≈ the official guideline ✓)
+  → change: none substantive → declared converged (tentative).
+
+Round 4 (fresh-perspective pass, post-"converged" — "what's missing entirely")
+  critique: no rounds-count guidance; no large-artifact handling; "time budget" is a fiction
+            (the agent can't see a clock); "relatively perfect" was never operationalised;
+            the learnings log will grow unbounded; a huge blast radius is itself a finding.
+  → change: added all six, concisely; offset the additions by moving the prior-art section
+            into the playbook (one cut per add — keep it lean).
+
+Round 5
+  critique: only marginal — clarify that reverting a prior change is fine (correction) vs
+            ping-ponging (oscillating on a settled point).
+  → change: that clarification → converged. (v0.5, "relatively perfect")
+```
+
+The same loop applies to a product strategy, a doc, a prompt, or a feature/code change — see `SKILL.md`.
+
 ## Install
 
 Drop this repo's contents into a Claude Code skills directory:
